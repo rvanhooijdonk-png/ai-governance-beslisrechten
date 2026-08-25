@@ -1,0 +1,634 @@
+<title>Beslisrechten bij Agentische AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Welke acht beslisrechten moeten vaststaan voordat agentische AI operationeel wordt — een bronsgebonden gids voor bestuurders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4f3ef;
+  --paper-raised: #ffffff;
+  --ink: #21201c;
+  --ink-soft: #52504a;
+  --ink-faint: #8a877e;
+  --rule: #dcd9d0;
+  --accent: #6b4f2a;
+  --accent-strong: #4a3419;
+  --accent-tint: #efe6d6;
+  --teal: #2f5d5a;
+  --teal-tint: #e2ede9;
+  --shadow: 0 1px 2px rgba(33,32,28,0.06), 0 8px 24px rgba(33,32,28,0.05);
+  --maxw: 42rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #171613;
+    --paper-raised: #201f1b;
+    --ink: #eae7df;
+    --ink-soft: #b8b4a9;
+    --ink-faint: #7c7a72;
+    --rule: #37352e;
+    --accent: #d3aa6c;
+    --accent-strong: #e8c690;
+    --accent-tint: #2c2419;
+    --teal: #8fc3bd;
+    --teal-tint: #1b2b29;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #171613;
+  --paper-raised: #201f1b;
+  --ink: #eae7df;
+  --ink-soft: #b8b4a9;
+  --ink-faint: #7c7a72;
+  --rule: #37352e;
+  --accent: #d3aa6c;
+  --accent-strong: #e8c690;
+  --accent-tint: #2c2419;
+  --teal: #8fc3bd;
+  --teal-tint: #1b2b29;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+
+.masthead {
+  border-bottom: 1px solid var(--rule);
+  padding: 1.1rem 1.5rem;
+}
+.masthead-inner {
+  max-width: 52rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.masthead-kicker {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.masthead-kicker a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--ink-faint); }
+.masthead-badge {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+  background: var(--teal-tint);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.hero {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 2.5rem;
+}
+.hero-eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0 0 1.3rem;
+  color: var(--ink);
+}
+.hero-dek {
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  max-width: 40rem;
+  margin: 0 0 1.6rem;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--rule);
+  padding-top: 1.1rem;
+}
+.hero-meta strong { color: var(--ink-soft); font-weight: 500; }
+
+.layout {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+  display: grid;
+  grid-template-columns: minmax(0, var(--maxw)) 13rem;
+  gap: 3rem;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.toc {
+  position: sticky;
+  top: 2rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+}
+.toc-title {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin: 0 0 0.75rem;
+}
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: toc;
+  border-left: 1px solid var(--rule);
+}
+.toc li {
+  counter-increment: toc;
+  margin: 0 0 0.55rem;
+  padding-left: 0.9rem;
+  position: relative;
+}
+.toc li::before {
+  content: counter(toc, decimal-leading-zero);
+  position: absolute;
+  left: -2.15rem;
+  width: 1.6rem;
+  text-align: right;
+  color: var(--ink-faint);
+}
+.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc a:hover { color: var(--accent); }
+@media (max-width: 860px) {
+  .toc { position: static; border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem 1.3rem; background: var(--paper-raised); }
+  .toc ol { border-left: none; }
+  .toc li::before { position: static; margin-right: 0.4rem; }
+}
+
+article { min-width: 0; }
+article h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.55rem;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 2.6rem 0 1rem;
+  scroll-margin-top: 1.5rem;
+}
+article p { margin: 0 0 1.25rem; color: var(--ink); }
+article em { color: var(--ink); font-style: italic; }
+article strong { font-weight: 600; }
+article ol, article ul { margin: 0 0 1.4rem; padding-left: 1.4rem; }
+article li { margin: 0 0 0.6rem; }
+article ol > li::marker { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-weight: 600; }
+
+sup.cite {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62em;
+  font-weight: 500;
+  color: var(--accent-strong);
+  background: var(--accent-tint);
+  padding: 0.1em 0.38em;
+  border-radius: 4px;
+  margin-left: 0.15em;
+  letter-spacing: 0.01em;
+  cursor: help;
+  white-space: nowrap;
+}
+
+.pull {
+  border-left: 3px solid var(--teal);
+  background: var(--teal-tint);
+  padding: 1.1rem 1.3rem;
+  border-radius: 0 8px 8px 0;
+  margin: 2rem 0;
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+}
+
+.newsletter-section {
+  max-width: 52rem;
+  margin: 2rem auto 0;
+  padding: 0 1.5rem 5rem;
+}
+.newsletter-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 2.2rem 2.2rem 2.4rem;
+  box-shadow: var(--shadow);
+  max-width: var(--maxw);
+}
+.newsletter-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin: 0 0 0.8rem;
+}
+.newsletter-card h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 0 0 1.1rem;
+}
+.newsletter-card p { margin: 0 0 1.05rem; font-size: 1.02rem; }
+.newsletter-card p:last-child { margin-bottom: 0; }
+
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 2.5rem 1.5rem 3.5rem;
+}
+.footer-inner {
+  max-width: 52rem;
+  margin: 0 auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+}
+footer a { color: var(--ink-soft); }
+</style>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <span class="masthead-kicker">Trend Pipeline · Studio-pilot &nbsp;·&nbsp; <a href="https://github.com/rvanhooijdonk-png/trend-pipeline" target="_blank" rel="noopener">broncode-pipeline op GitHub</a></span>
+    <span class="masthead-badge">bronsgebonden · elke claim herleidbaar</span>
+  </div>
+</header>
+
+<div class="hero">
+  <p class="hero-eyebrow">AI-governance &nbsp;/&nbsp; Bestuur &amp; toezicht</p>
+  <h1>AI-governance voor bestuurders: welke beslisrechten moeten vaststaan voordat agentische AI operationeel wordt?</h1>
+  <p class="hero-dek">Acht beslisrechten die vóór de eerste operationele inzet van agentische AI belegd moeten zijn — elk met de wet, norm of toezichthouder waarop de claim rust.</p>
+  <div class="hero-meta">
+    <span><strong>2.798</strong> woorden</span>
+    <span><strong>17</strong> primaire bronnen</span>
+    <span>Onafhankelijk gereviewd vóór publicatie</span>
+  </div>
+</div>
+
+<div class="layout">
+  <article>
+<p>Onder <em>agentische AI</em> verstaat dit artikel systemen die niet alleen tekst genereren maar
+zelfstandig stappen zetten, tools aanroepen en beslissingen uitvoeren. Welke normen,
+welke wetgeving en welk toezicht dit artikel bij zulke systemen behandelt, staat
+hieronder op een rij, met bij elke uitspraak de bron waarop zij rust. De vraag die het
+artikel daarna stelt, is wíe binnen de organisatie welk besluit mag nemen voordat een
+agentisch systeem daadwerkelijk taken uitvoert, en het vertaalt die vraag naar een
+concrete lijst beslisrechten.</p>
+<h2 id="het-fundament-de-vrijwillige-normen">Het fundament: de vrijwillige normen</h2>
+<p>Voordat er wetgeving was, was er een raamwerk. Het Amerikaanse National Institute of
+Standards and Technology (NIST) bracht op 26 januari 2023 de AI Risk Management
+Framework (AI RMF) 1.0 uit: een vrijwillig raamwerk, opgebouwd rond vier functies —
+Govern, Map, Measure en Manage <sup class="cite" title="Onderbouwde claim C-001 — zie research-ledger">C-001</sup>. Govern staat in die opsomming vooraan; dit
+artikel leest die volgorde als een volgorde van werken, niet als een willekeurige
+opsomming. Bij het raamwerk hoort een Playbook met concrete, per functie uitgewerkte
+acties, zodat "govern" niet blijft steken in een intentie op papier <sup class="cite" title="Onderbouwde claim C-002 — zie research-ledger">C-002</sup>. Naarmate
+generatieve en agentische AI zich sneller ontwikkelden dan het oorspronkelijke raamwerk
+voorzag, publiceerde NIST op 26 juli 2024 een aanvullend profiel — NIST-AI-600-1 —
+specifiek gericht op de risico's van generatieve AI <sup class="cite" title="Onderbouwde claim C-003 — zie research-ledger">C-003</sup>. Dat dezelfde instelling
+anderhalf jaar na het raamwerk een apart profiel voor generatieve AI publiceerde
+<sup class="cite" title="Onderbouwde claim C-003 — zie research-ledger">C-003</sup>, leest dit artikel als signaal dat de risico-inventarisatie niet stilstaat zodra
+een raamwerk er eenmaal is.</p>
+<p>Op intergouvernementeel niveau speelt de OESO een vergelijkbare rol. De OESO AI-principes, voor het eerst aangenomen in 2019 en bijgewerkt in mei 2024, rusten op vijf
+waarden: inclusieve groei, mensenrechten en democratische waarden, transparantie en
+uitlegbaarheid, robuustheid en veiligheid, en verantwoording <sup class="cite" title="Onderbouwde claim C-004 — zie research-ledger">C-004</sup>. Zevenenveertig
+rechtsgebieden onderschrijven deze principes, wat ze tot de eerste intergouvernementele
+AI-standaard maakt <sup class="cite" title="Onderbouwde claim C-005 — zie research-ledger">C-005</sup>. Het NIST-raamwerk is vrijwillig van opzet <sup class="cite" title="Onderbouwde claim C-001 — zie research-ledger">C-001</sup>; over de
+OESO-principes stelt de ledger onderschrijving door rechtsgebieden vast <sup class="cite" title="Onderbouwde claim C-005 — zie research-ledger">C-005</sup>, niet
+omzetting in handhaafbaar recht. Toch ligt het voor de hand dat toezichthouders en
+wetgevers zulke breed onderschreven raamwerken zullen betrekken bij de beoordeling of
+een organisatie "redelijkerwijs" verantwoord met AI omgaat — een inschatting van dit
+artikel, geen apart gemeten gegeven.</p>
+<h2 id="de-europese-ai-verordening">De Europese AI-verordening</h2>
+<p>Voor bestuurders is de vrijblijvendheid daarmee voorbij. De Europese AI-verordening
+(Verordening (EU) 2024/1689) is het eerste allesomvattende wettelijke AI-kader ter
+wereld en trad op 1 augustus 2024 in werking <sup class="cite" title="Onderbouwde claim C-006 — zie research-ledger">C-006</sup>. De verordening werkt met een
+risicoladder van vier niveaus: onaanvaardbaar risico (verboden), hoog risico, beperkt
+risico met transparantieverplichtingen, en minimaal risico <sup class="cite" title="Onderbouwde claim C-007 — zie research-ledger">C-007</sup>. De verboden
+praktijken — waaronder sociale-scoresystemen en de meeste vormen van realtime
+biometrische identificatie in publieke ruimte — zijn sinds 2 februari 2025 daadwerkelijk
+handhaafbaar <sup class="cite" title="Onderbouwde claim C-008 — zie research-ledger">C-008</sup>. Dit is geen toekomstscenario meer; het is geldend recht.</p>
+<p>Voor hoogrisicosystemen — denk aan AI in werving en selectie, kredietbeoordeling of
+kritieke infrastructuur — gelden inhoudelijke eisen die direct raken aan
+bestuursverantwoordelijkheid: adequate risicobeoordeling en -mitigatie,
+datakwaliteitscontrole, logging van systeemactiviteit, technische documentatie, heldere
+informatie aan de afnemer van het systeem, passende menselijke controle ("human
+oversight"), en een aantoonbaar niveau van robuustheid, cyberbeveiliging en
+nauwkeurigheid <sup class="cite" title="Onderbouwde claim C-009 — zie research-ledger">C-009</sup>. Voor de striktste toepassingsgebieden is de nalevingstermijn
+overigens nog in beweging: via het zogeheten AI Omnibus-vereenvoudigingstraject is de
+deadline voor hoogrisicosystemen in gevoelige gebieden (zoals biometrie, kritieke
+infrastructuur en werk) verschoven naar 2 december 2027, en voor AI die is ingebed in
+gereguleerde producten naar 2 augustus 2028 <sup class="cite" title="Onderbouwde claim C-010 — zie research-ledger">C-010</sup>. Bestuurders doen er verstandig aan
+deze datum niet als vast gegeven te behandelen — de termijn is al eerder bijgesteld en
+kan dat opnieuw worden — maar wel als ondergrens: wachten tot de uiterste datum is geen
+governance-strategie.</p>
+<p>Ook voor general-purpose AI-modellen (de fundamentmodellen waarop agentische
+toepassingen vaak worden gebouwd) geldt sinds 2 augustus 2025 een eigen regime, met
+verplichtingen rond transparantie en auteursrecht <sup class="cite" title="Onderbouwde claim C-011 — zie research-ledger">C-011</sup>. Aanbieders van generatieve AI
+moeten bekendmaken dat content AI-gegenereerd is, hun model zo ontwerpen dat het geen
+illegale content produceert, en samenvattingen publiceren van het auteursrechtelijk
+beschermde trainingsmateriaal <sup class="cite" title="Onderbouwde claim C-015 — zie research-ledger">C-015</sup>. Voor een bestuurder die een extern model inkoopt
+in plaats van er zelf een te bouwen, is dit relevant: de eigen governanceverplichting
+verschuift dan deels naar leveranciersmanagement — controleren of een leverancier deze
+transparantieverplichtingen kan aantonen, hoort standaard in het inkoopproces.</p>
+<h2 id="wie-handhaaft-en-wat-dat-betekent-voor-de-eigen-organisatie">Wie handhaaft, en wat dat betekent voor de eigen organisatie</h2>
+<p>Het Europese AI-bureau (AI Office), ondergebracht bij de Europese Commissie, is het
+centrale handhavingsorgaan voor de regels rond general-purpose AI-modellen <sup class="cite" title="Onderbouwde claim C-012 — zie research-ledger">C-012</sup>. Het
+kan technische documentatie opvragen, modellen evalueren, corrigerende maatregelen eisen
+en boetes opleggen <sup class="cite" title="Onderbouwde claim C-012 — zie research-ledger">C-012</sup>. Daarnaast is er de European Artificial Intelligence Board,
+met vertegenwoordigers van elke EU-lidstaat, die de uitvoering van de verordening in de
+hele Unie coördineert en adviseert <sup class="cite" title="Onderbouwde claim C-013 — zie research-ledger">C-013</sup>. Voor een bestuurder betekent dit dat "AI-governance" niet langer een interne kwaliteitsafspraak is, maar een onderwerp waarop een
+externe toezichthouder daadwerkelijk kan doorvragen, documentatie kan opeisen en
+corrigerend kan optreden. Dat verandert de vraag "wie is hier verantwoordelijk als het
+misgaat?" van een theoretische naar een operationele vraag: er moet iemand zijn die, als
+het AI-bureau morgen belt, de gevraagde documentatie binnen de gestelde termijn kan
+aanleveren.</p>
+<p>Het Europees Parlement is daarbij expliciet geweest over het achterliggende
+uitgangspunt: AI-systemen in de EU moeten door mensen worden gecontroleerd, niet door
+automatisering alleen, juist om schadelijke uitkomsten te voorkomen <sup class="cite" title="Onderbouwde claim C-014 — zie research-ledger">C-014</sup>. Voor
+agentische AI — die per definitie autonomer handelt dan een chatbot die op een prompt
+wacht — is dat uitgangspunt scherper dan bij traditionele software: "human oversight" is
+geen vinkje bij oplevering, maar een doorlopende bevoegdheid die iemand in de
+organisatie daadwerkelijk moet kunnen uitoefenen, inclusief het recht om een systeem
+stil te leggen.</p>
+<h2 id="sectorspecifiek-risico-wat-de-financiële-toezichthouders-zien">Sectorspecifiek risico: wat de financiële toezichthouders zien</h2>
+<p>De Financial Stability Board (FSB), die rapporteert aan de G20, publiceerde in november
+2024 een analyse van de financiële-stabiliteitsrisico's van AI <sup class="cite" title="Onderbouwde claim C-021 — zie research-ledger">C-021</sup>. Daarin worden
+modelrisico, datakwaliteit en governance — naast concentratie bij derde partijen,
+marktcorrelaties en cyberrisico's — genoemd als kwetsbaarheden die het systeemrisico
+kunnen vergroten <sup class="cite" title="Onderbouwde claim C-016 — zie research-ledger">C-016</sup>. Dat is een directe waarschuwing voor bestuurders in
+gereguleerde sectoren: governance is niet alleen een individueel compliance-vraagstuk,
+het is ook een factor die toezichthouders op sectorniveau volgen. Het FSB-rapport roept
+nationale autoriteiten en internationale instanties op om hun toezicht en
+toezichtscapaciteit op AI-adoptie te versterken <sup class="cite" title="Onderbouwde claim C-017 — zie research-ledger">C-017</sup>. Dat wijst er, naar de
+inschatting van dit artikel, eerder op dat de toezichtsaandacht voor AI-governance de
+komende jaren zal toenemen dan afnemen.</p>
+<h2 id="wat-governance-in-de-praktijk-betekent">Wat governance in de praktijk betekent</h2>
+<p>De IAPP, de internationale beroepsvereniging voor privacy- en AI-governanceprofessionals, omschrijft AI-governance als de combinatie van principes, wet-
+en regelgeving, processen, standaarden, raamwerken en best practices die worden
+toegepast over de volledige levenscyclus van ontwerp, ontwikkeling, inzet en gebruik van
+AI <sup class="cite" title="Onderbouwde claim C-018 — zie research-ledger">C-018</sup>. Dat is een brede definitie, maar wel een bruikbare: governance stopt niet
+bij oplevering van een systeem, en begint niet pas bij een incident. IAPP onderscheidt
+daarbij vier categorieën risico: risico voor individuen en de samenleving, juridisch en
+regelgevend risico, financieel risico, en reputatierisico <sup class="cite" title="Onderbouwde claim C-019 — zie research-ledger">C-019</sup>. Voor elk van deze
+vier categorieën geldt een andere vraag: wie herkent het risico, wie beoordeelt de
+ernst, en wie heeft de bevoegdheid om in te grijpen? Zonder een helder antwoord op die
+drie vragen per risicocategorie blijft governance een document in plaats van een werkend
+proces.</p>
+<h2 id="waarom-beslisrechten-zwaarder-wegen-dan-modelkeuze">Waarom beslisrechten zwaarder wegen dan modelkeuze</h2>
+<p>Een voor de hand liggende valkuil bij een eerste kennismaking met AI-governance is dat de
+vraag welk model of welke leverancier het beste past, alle aandacht opeist. Die vraag is
+niet onbelangrijk, maar geen van de kaders die in dit artikel aan bod komen — het
+NIST-raamwerk, de OESO-principes, de AI-verordening of de IAPP-definitie — is in de kern
+een uitspraak over modelkeuze. Ze zijn allemaal, in verschillende bewoordingen, een
+uitspraak over wie binnen een organisatie welke stap zet: wie het risico classificeert,
+wie de documentatie goedkeurt, wie ingrijpt. Modelkeuze is in die zin vervangbaar: een
+leverancierswissel of een migratie naar een nieuwere versie van hetzelfde model kan zich
+op elk moment voordoen. Wie daarbij verantwoordelijk is, verandert niet automatisch mee —
+dat is precies waarom die verantwoordelijkheid apart moet worden vastgelegd, los van welk
+model op enig moment onder de motorkap zit.</p>
+<p>Dat onderscheid is niet alleen theoretisch. Een organisatie die governance inricht rond
+een specifiek model of een specifieke leverancier, moet die inrichting bij elke wisseling
+herhalen. Een organisatie die governance inricht rond beslisrechten — wie classificeert,
+wie controleert, wie mag stilleggen — hoeft bij een modelwisseling alleen te controleren
+of de nieuwe situatie binnen dezelfde rechten en dezelfde verantwoordelijkheden past. Dat
+is het praktische argument achter de titel van dit artikel: niet welk model, maar wie
+beslist, is de vraag die vooraf moet vaststaan.</p>
+<h2 id="eigenaarschap-per-besluitsoort-en-het-escalatiepad">Eigenaarschap per besluitsoort en het escalatiepad</h2>
+<p>IAPP's vier risicocategorieën — risico voor individuen en de samenleving, juridisch en
+regelgevend risico, financieel risico en reputatierisico <sup class="cite" title="Onderbouwde claim C-019 — zie research-ledger">C-019</sup> — zijn ook bruikbaar als
+indeling voor eigenaarschap. Voor risico voor individuen en de samenleving ligt
+eigenaarschap vaak bij de business owner van het systeem, dicht bij de mensen die de
+uitkomst ervaren. Voor juridisch en regelgevend risico ligt eigenaarschap logischer bij
+compliance of juridische zaken, die de aansluiting op de AI-verordening en
+sectorspecifieke regels bewaakt. Voor financieel risico — met name bij systemen die geld,
+kredietbeoordeling of resourcetoewijzing raken — ligt eigenaarschap vaak bij finance of
+risk management. Voor reputatierisico is communicatie of een bestuurslid met externe
+woordvoering meestal de aangewezen eigenaar. Geen van deze toewijzingen is door de
+onderzochte bronnen zelf voorgeschreven; het zijn organisatiekundige gevolgtrekkingen uit
+de indeling die IAPP wél vaststelt.</p>
+<p>Eigenaarschap alleen is niet genoeg zonder een escalatiepad: wat gebeurt er als de
+eigenaar van financieel risico en de eigenaar van reputatierisico het niet eens zijn over
+of een agentisch systeem een bepaalde actie mag uitvoeren? Een werkend escalatiepad legt
+vooraf vast wie in zo'n conflict het laatste woord heeft, binnen welke termijn een
+beslissing moet vallen, en wie wordt geïnformeerd zodra is geëscaleerd. Zonder die
+vastlegging valt een meningsverschil terug op de informele hiërarchie van de organisatie
+op het moment zelf — precies het scenario dat de acht beslisrechten verderop in dit
+artikel willen voorkomen.</p>
+<h2 id="menselijk-toezicht-uitzonderingen-en-de-audittrail">Menselijk toezicht: uitzonderingen en de audittrail</h2>
+<p>Human oversight is een van de verplichte elementen voor hoogrisicosystemen <sup class="cite" title="Onderbouwde claim C-009 — zie research-ledger">C-009</sup>, en
+het Europees Parlement onderstreept dat AI-systemen in de EU door mensen moeten worden
+gecontroleerd, niet door automatisering alleen <sup class="cite" title="Onderbouwde claim C-014 — zie research-ledger">C-014</sup>. Beide vaststellingen laten open
+hóé die controle er in de praktijk uitziet. Voor agentische systemen is dat geen bijzaak:
+een systeem dat zelfstandig stappen zet, genereert per definitie meer momenten waarop
+toezicht relevant is dan een systeem dat op een prompt wacht. Een praktische invulling
+onderscheidt drie soorten momenten: routinematige acties die het systeem zonder
+tussenkomst mag uitvoeren, acties die vooraf goedkeuring vereisen, en acties die achteraf
+steekproefsgewijs worden gecontroleerd. Welke actie in welke categorie valt, is precies
+het soort besluit dat vooraf moet vaststaan — niet iets dat het systeem zelf bepaalt, en
+niet iets dat pas na een incident wordt uitgevonden.</p>
+<p>Bij die driedeling hoort een audittrail: een vastlegging van welke actie een agentisch
+systeem heeft genomen, op basis van welke input, en — bij vooraf-goedkeuring — wie
+akkoord gaf. Zonder audittrail is achteraf-controle een lege huls: er is dan niets om te
+controleren. De documentatieverplichtingen die al voor hoogrisicosystemen gelden, bieden
+hiervoor een basis, maar een audittrail voor agentisch handelen vraagt om meer detail dan
+documentatie over een statisch model: niet alleen wat het systeem kán doen, maar wat het
+op een specifiek moment heeft gedaan.</p>
+<p>Uitzonderingen verdienen een eigen afspraak. Elk toezichtmodel dat hierboven staat, kent
+situaties waarin de vooraf bepaalde categorie niet past — een nieuwe soort actie, een
+randgeval, een storing. Een organisatie die vooraf regelt wat er gebeurt als een actie
+buiten alle voorziene categorieën valt — standaard terugvallen op menselijke goedkeuring,
+niet op automatische uitvoering — voorkomt dat de uitzondering zelf een gat in het
+toezicht wordt.</p>
+<h2 id="de-beslisrechten-die-moeten-vaststaan">De beslisrechten die moeten vaststaan</h2>
+<p>Uit het bovenstaande volgt een praktische checklist. Voordat een agentisch AI-systeem
+operationeel wordt, moet een organisatie kunnen aanwijzen wie:</p>
+<ol>
+<li>het risiconiveau van het systeem classificeert volgens de vier categorieën van de
+   AI-verordening, vóórdat het systeem live gaat;</li>
+<li>eindverantwoordelijk is voor de menselijke controle op het systeem tijdens
+   productie, met een reëel mandaat om in te grijpen — niet alleen op papier;</li>
+<li>de datakwaliteit, logging en documentatie goedkeurt voordat een hoogrisicosysteem
+   in gebruik wordt genomen;</li>
+<li>de bevoegdheid heeft om een systeem stil te leggen bij een incident, en die
+   bevoegdheid ook daadwerkelijk kan uitoefenen zonder eerst een lange
+   escalatieketen te moeten doorlopen;</li>
+<li>modelrisico en afhankelijkheid van externe leveranciers of modellen op
+   organisatieniveau bewaakt, niet alleen per project;</li>
+<li>verantwoordelijk is voor de transparantieverplichtingen rond generatieve AI —
+   herkenbaarheid van AI-gegenereerde content en leveranciersdocumentatie over
+   trainingsmateriaal;</li>
+<li>erop toeziet dat governance aansluit bij breder gedragen principes zoals
+   transparantie, robuustheid en verantwoording, in plaats van governance te
+   herleiden tot een eenmalige juridische toets;</li>
+<li>governance structureel herijkt volgens een raamwerk met terugkerende functies
+   (zoals Govern, Map, Measure, Manage), in plaats van ad hoc te reageren op
+   incidenten of nieuwe regelgeving.</li>
+</ol>
+<h2 id="praktische-invoering-bestuur-management-en-teams">Praktische invoering: bestuur, management en teams</h2>
+<p>Voor het bestuur betekent invoering vooral één ding: bevestigen dat de acht
+beslisrechten hierboven zijn belegd bij een naam, niet bij een functietitel zonder
+gezicht, en dat vastleggen in de notulen of het risicoregister van de organisatie. Het
+bestuur hoeft niet zelf te classificeren, te controleren of stil te leggen — dat
+delegeert het bewust — maar hoort naar onze inschatting eindverantwoordelijk te blijven
+voor de vraag of die delegatie compleet is.</p>
+<p>Voor management ligt de opgave in de escalatiepaden en de audittrail: zorgen dat wie een
+systeem beheert ook weet bij wie hij moet zijn zodra een actie buiten de voorziene
+categorieën valt, en dat die audittrail daadwerkelijk wordt bijgehouden in plaats van als
+goed voornemen op papier te blijven staan.</p>
+<p>Voor de teams die met een agentisch systeem werken, is de belangrijkste praktische vraag
+simpel te stellen maar makkelijk te vergeten: weet ik, op het moment dat het systeem iets
+doet wat ik niet verwacht, wie ik moet bellen, en heb ik de bevoegdheid om het systeem
+zelf stil te leggen totdat die persoon reageert? Als het antwoord nee is, is de
+bevoegdheid van punt 4 uit de checklist hierboven — de bevoegdheid om een systeem stil te
+leggen — nog niet daadwerkelijk belegd, ongeacht wat er op papier staat.</p>
+<h2 id="spanningen-beperkingen-en-wat-nog-onzeker-is">Spanningen, beperkingen en wat nog onzeker is</h2>
+<p>Niet alles in dit artikel staat even vast. De nalevingstermijn voor hoogrisicosystemen in
+gevoelige toepassingsgebieden is via het AI Omnibus-traject al verschoven en blijft,
+zoals eerder in dit artikel vermeld, geen vast gegeven <sup class="cite" title="Onderbouwde claim C-010 — zie research-ledger">C-010</sup>. Een organisatie die haar
+invoeringsplanning volledig op de huidige datum baseert, loopt het risico die planning
+opnieuw te moeten bijstellen.</p>
+<p>Dit artikel steunt op acht primaire en secundaire bronnen die met succes zijn opgehaald;
+een aantal andere, waaronder de volledige verordeningstekst op EUR-Lex en enkele
+toezichthouderspublicaties, was tijdens het onderzoek niet bereikbaar (zie
+research-ledger.md voor de volledige verantwoording). Waar dat relevant was, is dat in de
+claim-matrix zichtbaar gemaakt in plaats van verzwegen. Dat betekent niet dat de acht
+bronnen die wél zijn gebruikt onbetrouwbaar zijn — ze zijn stuk voor stuk bronnen van de
+instellingen die de kaders zelf beheren of van een gezaghebbende beroepsvereniging — maar
+wel dat dit artikel geen uitputtende juridische analyse is en geen vervanging voor eigen
+juridisch advies.</p>
+<p>Er zit ook een spanning in de kaders zelf. De AI-verordening vraagt om menselijke
+controle die reëel uitoefenbaar is, terwijl agentische AI in dit artikel systemen
+aanduidt die juist zijn ingericht om sneller en met minder tussenkomst te werken dan een
+mens die elke stap beoordeelt. Die spanning is niet op te lossen met een enkele
+beslisregel; ze vraagt om een bewuste keuze
+per toepassing over hoeveel snelheid een organisatie inlevert voor hoeveel controle, en
+die keuze hoort bij dezelfde persoon te liggen die volgens punt 2 van de checklist
+eindverantwoordelijk is voor de menselijke controle op het systeem.</p>
+<p>Geen van deze acht punten vereist dat een bestuurder zelf AI-expert wordt. Ze vereisen
+wel dat er, voordat het eerste agentische systeem taken gaat uitvoeren, geen enkele
+twijfel bestaat over wie op elk van deze acht punten het laatste woord heeft.</p>
+<h2 id="een-concrete-eerste-stap">Een concrete eerste stap</h2>
+<p>Wie deze acht punten voor het eerst naast de eigen organisatie legt, hoeft niet in één
+keer een compleet governancekader te bouwen. Een bruikbare eerste stap is een enkel
+document — een half A4 volstaat — waarin voor elk van de acht punten een naam staat, geen
+functietitel. Dat document is geen eindpunt; het is de toets waarmee een organisatie
+zichzelf kan afvragen of zij, vóór het eerste agentische systeem taken gaat uitvoeren,
+werkelijk weet wie op elk punt het laatste woord heeft. Ontbreekt een naam bij een van de
+acht punten, dan is dat geen aanleiding tot paniek maar de concrete volgende stap: dat
+punt beleggen voordat het systeem live gaat, niet erna.</p>
+  </article>
+  <nav class="toc" aria-label="Inhoud">
+    <p class="toc-title">Op deze pagina</p>
+    <ol>
+<li><a href="#het-fundament-de-vrijwillige-normen">Het fundament: de vrijwillige normen</a></li>
+<li><a href="#de-europese-ai-verordening">De Europese AI-verordening</a></li>
+<li><a href="#wie-handhaaft-en-wat-dat-betekent-voor-de-eigen-organisatie">Wie handhaaft, en wat dat betekent voor de eigen organisatie</a></li>
+<li><a href="#sectorspecifiek-risico-wat-de-financiële-toezichthouders-zien">Sectorspecifiek risico: wat de financiële toezichthouders zien</a></li>
+<li><a href="#wat-governance-in-de-praktijk-betekent">Wat governance in de praktijk betekent</a></li>
+<li><a href="#waarom-beslisrechten-zwaarder-wegen-dan-modelkeuze">Waarom beslisrechten zwaarder wegen dan modelkeuze</a></li>
+<li><a href="#eigenaarschap-per-besluitsoort-en-het-escalatiepad">Eigenaarschap per besluitsoort en het escalatiepad</a></li>
+<li><a href="#menselijk-toezicht-uitzonderingen-en-de-audittrail">Menselijk toezicht: uitzonderingen en de audittrail</a></li>
+<li><a href="#de-beslisrechten-die-moeten-vaststaan">De beslisrechten die moeten vaststaan</a></li>
+<li><a href="#praktische-invoering-bestuur-management-en-teams">Praktische invoering: bestuur, management en teams</a></li>
+<li><a href="#spanningen-beperkingen-en-wat-nog-onzeker-is">Spanningen, beperkingen en wat nog onzeker is</a></li>
+<li><a href="#een-concrete-eerste-stap">Een concrete eerste stap</a></li>
+    </ol>
+  </nav>
+</div>
+
+<div class="newsletter-section">
+  <div class="newsletter-card">
+    <p class="newsletter-label">Kortere versie · nieuwsbriefconcept</p>
+<p><strong>Onderwerpregel:</strong> Wie mag bij u "nee" zeggen tegen een AI-systeem?</p>
+<p><strong>Previewtekst:</strong> Drie punten die deze nieuwsbrief op een rij zet — en de vraag wie
+ze bij u belegt.</p>
+<hr />
+<p><strong>Intro</strong></p>
+<p>Agentische AI-systemen — software die zelfstandig stappen zet in plaats van te
+wachten op een prompt — stellen een andere vraag dan een chatbot: niet wat het
+systeem antwoordt, maar wat het zelfstandig mag doen. De Europese AI-verordening
+(Verordening (EU) 2024/1689) is het eerste allesomvattende wettelijke AI-kader ter
+wereld en is sinds 1 augustus 2024 van kracht <sup class="cite" title="Onderbouwde claim C-006 — zie research-ledger">C-006</sup>. Deze nieuwsbrief zet drie
+punten uit dat kader op een rij en vertaalt ze naar één vraag voor uw organisatie:
+wie mag welk besluit nemen voordat een systeem daadwerkelijk taken gaat uitvoeren?</p>
+<p><strong>Drie kernpunten</strong></p>
+<p><strong>1. Het risiconiveau bepaalt de verplichtingen — en dat niveau moet iemand vaststellen.</strong>
+De AI-verordening werkt met vier risiconiveaus: onaanvaardbaar (verboden), hoog,
+beperkt (transparantieplicht) en minimaal risico <sup class="cite" title="Onderbouwde claim C-007 — zie research-ledger">C-007</sup>. Voor hoogrisicosystemen
+gelden concrete eisen — risicobeoordeling, datakwaliteit, logging, documentatie,
+menselijke controle en aantoonbare robuustheid — die vóór ingebruikname geregeld
+moeten zijn, niet erna <sup class="cite" title="Onderbouwde claim C-009 — zie research-ledger">C-009</sup>. De OESO onderschrijft eenzelfde lijn met vijf
+bredere principes, waaronder transparantie en verantwoording <sup class="cite" title="Onderbouwde claim C-004 — zie research-ledger">C-004</sup>; 47
+rechtsgebieden hebben die principes onderschreven <sup class="cite" title="Onderbouwde claim C-005 — zie research-ledger">C-005</sup>.</p>
+<p><strong>2. Er is een externe toezichthouder die daadwerkelijk kan doorvragen.</strong>
+Het Europese AI-bureau kan technische documentatie opvragen, modellen evalueren,
+corrigerende maatregelen eisen en boetes opleggen <sup class="cite" title="Onderbouwde claim C-012 — zie research-ledger">C-012</sup>. De GPAI-regels waarop dat
+toezicht ziet, inclusief transparantie- en auteursrechtverplichtingen, zijn sinds
+2 augustus 2025 van toepassing <sup class="cite" title="Onderbouwde claim C-011 — zie research-ledger">C-011</sup>. Dat maakt "wie kan hier bij een controle de
+gevraagde documentatie op tijd aanleveren?" een operationele vraag in plaats van een
+theoretische.</p>
+<p><strong>3. Menselijke controle is een bevoegdheid, geen vinkje.</strong>
+Het Europees Parlement is daar expliciet over: AI-systemen in de EU moeten door
+mensen worden gecontroleerd, niet door automatisering alleen, om schadelijke
+uitkomsten te voorkomen <sup class="cite" title="Onderbouwde claim C-014 — zie research-ledger">C-014</sup>. Voor agentische AI — die autonomer handelt dan een
+chatbot — betekent dit dat iemand het reële mandaat moet hebben om in te grijpen. Ook
+toezichthouders buiten Europa volgen dit type risico: de Financial Stability Board
+noemt modelrisico, datakwaliteit en governance expliciet als factoren die
+systeemrisico kunnen vergroten <sup class="cite" title="Onderbouwde claim C-016 — zie research-ledger">C-016</sup>, en IAPP onderscheidt vier categorieën
+risico: risico voor individuen, juridisch risico, financieel risico en
+reputatierisico <sup class="cite" title="Onderbouwde claim C-019 — zie research-ledger">C-019</sup>.</p>
+<p><strong>Wat dit betekent</strong></p>
+<p>Geen van deze punten vraagt dat een bestuurder zelf AI-expert wordt. Ze vragen wel om
+vooraf, expliciet en schriftelijk vast te leggen wie op elk van deze punten het
+laatste woord heeft — vóórdat het eerste agentische systeem zelfstandig taken gaat
+uitvoeren. Wachten tot een toezichthouder of een incident die vraag beantwoordt, is
+zelf al een keuze — en meestal niet de goedkoopste.</p>
+<hr />
+<p><strong>CTA:</strong> Lees het volledige artikel-concept voor de uitgewerkte achtergrond en de
+complete lijst van acht beslisrechten die vóór ingebruikname belegd moeten zijn.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>Onderdeel van een gestructureerde research → artikel → nieuwsbrief-pilot.</span>
+    <span><a href="https://github.com/rvanhooijdonk-png/trend-pipeline/tree/main/content/pilots/research-artikel-nieuwsbrief-v1/ai-governance-beslisrechten" target="_blank" rel="noopener">Volledige bronverantwoording &amp; reviewgeschiedenis →</a></span>
+  </div>
+</footer>
